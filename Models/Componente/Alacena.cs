@@ -2,7 +2,7 @@ using System;
 using System.Runtime.CompilerServices;
 namespace OOPVecindario.Models.Componente
 {
-    public class Alacena
+    public class Alacena    //HAY QUE CAMBIAR ESTE ALACENA A ALGO MAS GENERAL, COMO MODULO.
     {
         int CantidadRepisas {get; set;}
         //loat MedidaInterna {get;set;}
