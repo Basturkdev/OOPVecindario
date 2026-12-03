@@ -2,26 +2,35 @@ using System;
 using OOPVecindario.Models.Otros;
 namespace OOPVecindario.Models.Componente
 {
-    class Mueble
+    public class Mueble
     {
+        private readonly List<Modulo> _modulos;
         string NombreMueble {get; set;}
-        int Alto {get; set;}
-        int Ancho {get; set;}
-        int Profundidad {get; set;}
+        int AltoTotal {get; set;}
+        int AnchoTotal {get; set;}
+        int ProfundidadTotal {get; set;}
         Material MateriaPrima {get; set;}
         bool EsEmpotrado {get; set;}
         bool Seccionado {get; set;}
+        List<Modulo> Modulos {get; set;}
         
         
-        Mueble(string NombreMueble, int Alto, int Ancho, int Profundidad, Material Materiales, bool EsEmpotrado, bool Seccionado)
+        public Mueble(string NombreMueble, int AltoTotal, int AnchoTotal, int ProfundidadTotal, Material MateriaPrima, bool EsEmpotrado, bool Seccionado, List<Modulo> Modulos)
         {
             this.NombreMueble = NombreMueble;
-            this.Alto = Alto;
-            this.Ancho = Ancho;
-            this.Profundidad = Profundidad;
-            this.MateriaPrima = Materiales;
+            this.AltoTotal = AltoTotal;
+            this.AnchoTotal = AnchoTotal;
+            this.ProfundidadTotal = ProfundidadTotal;
+            this.MateriaPrima = MateriaPrima;
             this.EsEmpotrado = EsEmpotrado;
             this. Seccionado = Seccionado;
+            this.Modulos = Modulos;
+        }
+        //
+        public void AgregarModulo(Modulo Modulo)
+        {
+            ArgumentNullException.ThrowIfNull(Modulo);
+            _modulos.Add(Modulo);
         }
     }
 }
