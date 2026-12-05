@@ -4,18 +4,19 @@ namespace OOPVecindario.Models.Componente
 {
     public class Mueble
     {
-        private readonly List<Modulo> _modulos;
-        string NombreMueble {get; set;}
-        int AltoTotal {get; set;}
-        int AnchoTotal {get; set;}
-        int ProfundidadTotal {get; set;}
-        Material MateriaPrima {get; set;}
-        bool EsEmpotrado {get; set;}
-        bool Seccionado {get; set;}
-        List<Modulo> Modulos {get; set;}
+        private readonly List<Modulo> _modulos = new();
+        public string NombreMueble {get; set;}
+        public int AltoTotal {get; set;}
+        public int AnchoTotal {get; set;}
+        public int ProfundidadTotal {get; set;}
+        public Material MateriaPrima {get; set;}
+        public bool EsEmpotrado {get; set;}
+        public bool Seccionado {get; set;}
+        public IReadOnlyList<Modulo> Modulos => _modulos;
         
         
-        public Mueble(string NombreMueble, int AltoTotal, int AnchoTotal, int ProfundidadTotal, Material MateriaPrima, bool EsEmpotrado, bool Seccionado, List<Modulo> Modulos)
+        public Mueble(string NombreMueble, int AltoTotal, int AnchoTotal, int ProfundidadTotal,
+        Material MateriaPrima, bool EsEmpotrado, bool Seccionado, IEnumerable<Modulo>? modulos = null)
         {
             this.NombreMueble = NombreMueble;
             this.AltoTotal = AltoTotal;
@@ -24,7 +25,13 @@ namespace OOPVecindario.Models.Componente
             this.MateriaPrima = MateriaPrima;
             this.EsEmpotrado = EsEmpotrado;
             this. Seccionado = Seccionado;
-            this.Modulos = Modulos;
+            if (modulos is not null)
+            {
+                foreach (var modulo in modulos)
+                {
+                    AgregarModulo(modulo);
+                }
+            }
         }
         //
         public void AgregarModulo(Modulo Modulo)
