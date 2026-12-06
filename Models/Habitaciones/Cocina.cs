@@ -20,15 +20,32 @@ namespace OOPVecindario.Models.Habitaciones
             {
                 foreach (var mueble in muebles)
                 {
-                    //Agregar item.
+                    AgregarMueble(mueble);
                 }
             }
+        }
+        public override string ToString()
+        {
+            return $"""
+            Detalles de la cocina.
+            Area: {AreaCocina},
+            Equipada para lavaplatos {Lavaplatos},
+            Detalles estufa: {EstufaCocina},
+            Cantidad de muebles: {_muebles.Count}
+            """;
         }
         //
         public void AgregarMueble(Mueble Mueble)
         {
             ArgumentNullException.ThrowIfNull(Mueble);
             _muebles.Add(Mueble);
+        }
+        public void DetalleMuebles()
+        {
+            foreach (var mueble in _muebles)
+            {
+                Console.WriteLine(mueble);
+            }
         }
     }
 }

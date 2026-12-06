@@ -1,16 +1,16 @@
 using System;
+using System.Security;
 namespace OOPVecindario.Models.Componente
 {
     public class Estufa
     {
-        string NombreModelo {get; set;}
+        public string NombreModelo {get; set;}
         //Dimensiones
-        int Alto {get; set;}
-        int Ancho {get; set;}
-        int Profundidad {get; set;}
-        //
-        bool Electrica {get; set;}
-        int Voltaje {get; set;}
+        public int Alto {get; set;}
+        public int Ancho {get; set;}
+        public int Profundidad {get; set;}
+        public bool Electrica {get; set;}
+        public int Voltaje {get; set;}
         //
         public Estufa(string NombreModelo, int Alto, int Ancho, int Profundidad, bool Electrica, int Voltaje)
         {
@@ -20,6 +20,17 @@ namespace OOPVecindario.Models.Componente
             this.Profundidad = Profundidad;
             this.Electrica = Electrica;
             this.Voltaje = Voltaje;
+        }
+        public override string ToString()
+        {
+            return $"""
+            Nombre modelo: {NombreModelo},
+            Altura: {Alto} mm,
+            Ancho {Ancho} mm,
+            Profundidad: {Profundidad} mm,
+            Es electrica: {Electrica},
+            Voltaje del equipo: {Voltaje}
+            """;
         }
     }
 }

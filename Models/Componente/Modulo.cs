@@ -1,4 +1,5 @@
 using System;
+using System.Reflection.Metadata.Ecma335;
 using OOPVecindario.Models.Otros;
 namespace OOPVecindario.Models.Componente
 {
@@ -23,14 +24,39 @@ namespace OOPVecindario.Models.Componente
             this.ProfundidadInterna = ProfundidadInterna;
             this.MaterialModulo = MaterialModulo;
         }
-        public static void NombreEscala(){Console.WriteLine("Todas las medidas se encuentan en milimetros.");}
+        public override string ToString()
+        {
+            return $"""
+            Nombre: {NombreModulo},
+            Altura interna {AltoInterno} mm,
+            Ancho interno: {AnchoInterno} mm,
+            Profundidad: {ProfundidadInterna} mm,
+            """;
+        }
         //
+        public static void NombreEscala(){Console.WriteLine("Todas las medidas se encuentan en milimetros.");}
         public int EspesorRepisas() => MaterialModulo.EspesorMaterial;  //Solamente si el modulo tiene repisas.
         public float EspacioEntreRepisas(int Altura, int CantRepisas)   //usando la altura interna del mueble
         {
             int EspacioAux = Altura - (CantRepisas + MaterialModulo.EspesorMaterial);
             float EspacioIndiviual = EspacioAux / CantRepisas;
             return EspacioIndiviual;
+        }
+        //
+        public bool DetallesRepisas(int CantidadRepisas)
+        {
+            return CantidadRepisas > 0;
+        }
+        public void GetDetallesModulo()
+        {
+            Console.WriteLine("Altura interna: " + AltoInterno);
+            Console.WriteLine("Ancho interno: " + AnchoInterno);
+            Console.WriteLine("Profundidad interna: " + ProfundidadInterna);
+            if (DetallesRepisas(CantRepisas))
+            {
+                Console.WriteLine("Catidad de Repisas " + CantRepisas);
+                Console.WriteLine("Espacio entre repisas: " + EspacioEntreRepisas(AltoInterno, CantRepisas));
+            }
         }
         //
     }
