@@ -2,7 +2,7 @@ using System;
 using OOPVecindario.Models.Componente;
 namespace OOPVecindario.Models.Habitaciones
 {
-    public class Cocina
+    public class Cocina : Habitacion
     //Las cocinas vienen con equipo de fabrica
     //Mas adelante se implementara un mecanismo diferente, donde se diferencie si la casa es usada o nueva.
     {
@@ -40,7 +40,7 @@ namespace OOPVecindario.Models.Habitaciones
             ArgumentNullException.ThrowIfNull(Mueble);
             _muebles.Add(Mueble);
         }
-        public void DetalleMuebles()
+        public void DetalleMuebles()    //Escalar la funcion.
         {
             foreach (var mueble in _muebles)
             {

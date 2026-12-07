@@ -24,15 +24,6 @@ namespace OOPVecindario.Models.Componente
             this.ProfundidadInterna = ProfundidadInterna;
             this.MaterialModulo = MaterialModulo;
         }
-        public override string ToString()
-        {
-            return $"""
-            Nombre: {NombreModulo},
-            Altura interna {AltoInterno} mm,
-            Ancho interno: {AnchoInterno} mm,
-            Profundidad: {ProfundidadInterna} mm,
-            """;
-        }
         //
         public static void NombreEscala(){Console.WriteLine("Todas las medidas se encuentan en milimetros.");}
         public int EspesorRepisas() => MaterialModulo.EspesorMaterial;  //Solamente si el modulo tiene repisas.
@@ -47,17 +38,28 @@ namespace OOPVecindario.Models.Componente
         {
             return CantidadRepisas > 0;
         }
-        public void GetDetallesModulo()
+        //
+        public override string ToString()
         {
-            Console.WriteLine("Altura interna: " + AltoInterno);
-            Console.WriteLine("Ancho interno: " + AnchoInterno);
-            Console.WriteLine("Profundidad interna: " + ProfundidadInterna);
-            if (DetallesRepisas(CantRepisas))
+            if (!DetallesRepisas(CantRepisas))
             {
-                Console.WriteLine("Catidad de Repisas " + CantRepisas);
-                Console.WriteLine("Espacio entre repisas: " + EspacioEntreRepisas(AltoInterno, CantRepisas));
+                return $"""
+                Nombre: {NombreModulo},
+                Altura interna {AltoInterno} mm,
+                Ancho interno: {AnchoInterno} mm,
+                Profundidad: {ProfundidadInterna} mm,
+                """;
+            }else
+            {
+                return $"""
+                Nombre: {NombreModulo},
+                Altura interna {AltoInterno} mm,
+                Ancho interno: {AnchoInterno} mm,
+                Profundidad: {ProfundidadInterna} mm,
+                Nro de repisas: {CantRepisas},
+                Espacio entre repisas: {EspacioEntreRepisas(AltoInterno,CantRepisas)}
+                """;
             }
         }
-        //
     }
 }
