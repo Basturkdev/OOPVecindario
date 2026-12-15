@@ -7,13 +7,17 @@ namespace OOPVecindario.Models.Habitaciones
     //Mas adelante se implementara un mecanismo diferente, donde se diferencie si la casa es usada o nueva.
     {
         private readonly List<Mueble> _muebles = new();
-        public int AreaCocina {get; set;}
         public bool Lavaplatos {get; set;} //-> Esta equipada para instalar lavaplatos
         public Estufa EstufaCocina {get; set;}
         public IReadOnlyList<Mueble> Mueble => _muebles;        
-        public Cocina(int AreaCocina, bool Lavaplatos, Estufa EstufaEquipada, IEnumerable<Mueble> muebles)
+        public Cocina(
+            double AreaHabitacion,
+            bool LuzEncendida,
+            int NumeroVentanas,
+            bool Lavaplatos,
+            Estufa EstufaEquipada,
+            IEnumerable<Mueble> muebles) : base(AreaHabitacion, LuzEncendida, NumeroVentanas)
         {
-            this.AreaCocina = AreaCocina;
             this.Lavaplatos = Lavaplatos;
             EstufaCocina = EstufaEquipada;
             if (muebles is not null)
@@ -28,13 +32,16 @@ namespace OOPVecindario.Models.Habitaciones
         {
             return $"""
             Detalles de la cocina.
-            Area: {AreaCocina},
             Equipada para lavaplatos {Lavaplatos},
             Detalles estufa: {EstufaCocina},
             Cantidad de muebles: {_muebles.Count}
             """;
         }
         //
+        public void AjusteEspacial()
+        {
+            
+        }
         public void AgregarMueble(Mueble Mueble)
         {
             ArgumentNullException.ThrowIfNull(Mueble);
