@@ -9,7 +9,7 @@ namespace OOPVecindario.Models.Habitaciones
         private readonly List<Mueble> _muebles = new();
         public bool Lavaplatos {get; set;} //-> Esta equipada para instalar lavaplatos
         public Estufa EstufaCocina {get; set;}
-        public IReadOnlyList<Mueble> Mueble => _muebles;        
+        public IReadOnlyList<Mueble> Muebles => _muebles;        
         public Cocina(
             double AreaHabitacion,
             bool LuzEncendida,
